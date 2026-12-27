@@ -1,11 +1,12 @@
-<!DOCTYPE html><html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lilo's Birthday Invitation — For Bibble</title>
-  <style data-stitch-css-vh="9c336af1d226a0f1===
+  <style>
     :root {
       --bg-paper: #faf8f4;
-      --bg-paper-edge: #f1ede4;
       --ink-dark: #2a2420;
       --ink-muted: #766b62;
       --kraft-light: #e5c8a2;
@@ -14,40 +15,23 @@
       --kraft-flap: #dfb98c;
       --kraft-border: #b68c5a;
       --seal-red: #d63344;
-      --seal-red-dark: #a8202f;
       --royal-blue: #0b47b8;
-      --royal-blue-light: #1558d6;
-      --royal-blue-deep: #073287;
-      --card-white: #ffffff;
-      --cream-card: #fffdf8;
-      --gold-accent: #ffd166;
       --mint-accent: #38d399;
-      --shadow-soft: 0 20px 50px rgba(26, 20, 15, 0.14);
-      --shadow-party: 0 26px 64px rgba(3, 18, 56, 0.42);
-      --font-sans: ui-rounded, &quot;SF Pro Rounded&quot;, &quot;Hiragino Maru Gothic ProN&quot;, &quot;Segoe UI&quot;, system-ui, -apple-system, sans-serif;
-      --font-hand: &quot;Bradley Hand&quot;, &quot;Segoe Print&quot;, &quot;Chalkboard SE&quot;, &quot;Comic Sans MS&quot;, cursive;
+      --gold-accent: #ffd166;
+      --font-sans: ui-rounded, "Segoe UI", system-ui, sans-serif;
+      --font-hand: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    [hidden] {
-      display: none !important;
-    }
-
-    html, body {
+    body {
       min-height: 100vh;
       font-family: var(--font-sans);
       color: var(--ink-dark);
       background: var(--bg-paper);
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
     }
 
-    /* Main responsive stage */
     .stage {
       position: relative;
       min-height: 100vh;
@@ -55,126 +39,50 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 18px;
+      padding: 24px 16px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 42%, #ffffff 0%, var(--bg-paper) 62%, var(--bg-paper-edge) 100%);
     }
 
-    /* Celebration backdrop with CSS sky-blue gradient and soft CSS clouds */
+    /* Background langit biru berawan (CSS murni, anti broken image) */
     .party-backdrop {
       position: fixed;
       inset: 0;
       z-index: 1;
-      background: linear-gradient(180deg, #4daef7 0%, #82cbff 56%, #cdeaff 100%);
-      overflow: hidden;
+      background: linear-gradient(180deg, #56b4f9 0%, #8cd0ff 60%, #cbe9ff 100%);
       clip-path: circle(0% at 50% 50%);
       opacity: 0;
       pointer-events: none;
-      transition:
-        clip-path 0.82s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.55s ease;
+      transition: clip-path 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
     }
-
     .stage.is-party .party-backdrop {
       clip-path: circle(150% at 50% 50%);
       opacity: 1;
     }
 
-    .css-cloud {
+    .cloud {
       position: absolute;
-      background: rgba(255, 255, 255, 0.88);
+      background: #ffffff;
       border-radius: 999px;
-      box-shadow: 0 10px 28px rgba(42, 125, 196, 0.14);
-      pointer-events: none;
+      opacity: 0.92;
+      box-shadow: 0 8px 24px rgba(11, 71, 184, 0.08);
     }
-
-    .css-cloud::before,
-    .css-cloud::after {
-      content: &quot;&quot;;
+    .cloud::before, .cloud::after {
+      content: "";
       position: absolute;
-      background: rgba(255, 255, 255, 0.92);
+      background: #ffffff;
       border-radius: 50%;
     }
+    .c1 { width: 180px; height: 56px; top: 12%; left: 8%; }
+    .c1::before { width: 80px; height: 80px; top: -40px; left: 26px; }
+    .c1::after { width: 64px; height: 64px; top: -28px; right: 24px; }
+    .c2 { width: 220px; height: 64px; top: 18%; right: 6%; }
+    .c2::before { width: 96px; height: 96px; top: -48px; left: 36px; }
+    .c2::after { width: 72px; height: 72px; top: -32px; right: 32px; }
+    .c3 { width: 160px; height: 48px; bottom: 14%; left: 10%; }
+    .c3::before { width: 70px; height: 70px; top: -34px; left: 24px; }
+    .c4 { width: 190px; height: 54px; bottom: 10%; right: 8%; }
+    .c4::before { width: 86px; height: 86px; top: -42px; right: 34px; }
 
-    .css-cloud--1 {
-      width: 190px;
-      height: 58px;
-      top: 10%;
-      left: 6%;
-    }
-    .css-cloud--1::before {
-      width: 82px;
-      height: 82px;
-      top: -38px;
-      left: 28px;
-    }
-    .css-cloud--1::after {
-      width: 62px;
-      height: 62px;
-      top: -26px;
-      right: 26px;
-    }
-
-    .css-cloud--2 {
-      width: 220px;
-      height: 64px;
-      top: 18%;
-      right: 7%;
-    }
-    .css-cloud--2::before {
-      width: 92px;
-      height: 92px;
-      top: -42px;
-      left: 34px;
-    }
-    .css-cloud--2::after {
-      width: 68px;
-      height: 68px;
-      top: -28px;
-      right: 30px;
-    }
-
-    .css-cloud--3 {
-      width: 170px;
-      height: 52px;
-      bottom: 14%;
-      left: 10%;
-      opacity: 0.78;
-    }
-    .css-cloud--3::before {
-      width: 72px;
-      height: 72px;
-      top: -32px;
-      left: 24px;
-    }
-    .css-cloud--3::after {
-      width: 54px;
-      height: 54px;
-      top: -22px;
-      right: 24px;
-    }
-
-    .css-cloud--4 {
-      width: 200px;
-      height: 58px;
-      bottom: 10%;
-      right: 9%;
-      opacity: 0.82;
-    }
-    .css-cloud--4::before {
-      width: 84px;
-      height: 84px;
-      top: -36px;
-      left: 30px;
-    }
-    .css-cloud--4::after {
-      width: 60px;
-      height: 60px;
-      top: -24px;
-      right: 28px;
-    }
-
-    /* Confetti canvas */
     #confetti-canvas {
       position: fixed;
       inset: 0;
@@ -184,2158 +92,326 @@
       pointer-events: none;
     }
 
-    /* ============================
-       VIEW 1: ENVELOPE SCREEN
-       ============================ */
+    /* VIEW 1: AMPLOP */
     .envelope-view {
       position: relative;
       z-index: 10;
-      width: 100%;
-      max-width: 440px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
       gap: 22px;
-      transition:
-        opacity 0.45s ease,
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: center;
+      transition: opacity 0.45s ease, transform 0.55s ease;
     }
-
     .stage.is-opening .envelope-view,
     .stage.is-party .envelope-view {
       opacity: 0;
       transform: scale(0.9) translateY(-16px);
       pointer-events: none;
     }
+    .stage.is-party .envelope-view { position: absolute; visibility: hidden; }
 
-    .stage.is-party .envelope-view {
-      position: absolute;
-      visibility: hidden;
-    }
-
-    /* Handwritten &quot;hi!&quot; */
     .sketch-hi {
       font-family: var(--font-hand);
-      font-size: clamp(2.6rem, 6vw, 3.3rem);
+      font-size: clamp(2.6rem, 6vw, 3.2rem);
       font-weight: 700;
-      color: var(--ink-dark);
-      letter-spacing: 0.02em;
-      line-height: 1;
       transform: rotate(-4deg);
-      user-select: none;
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      animation: gentleFloat 3.4s ease-in-out infinite;
     }
 
-    .sketch-hi svg {
-      width: 28px;
-      height: 28px;
-      color: var(--seal-red);
-      transform: rotate(12deg);
-    }
-
-    @keyframes gentleFloat {
-      0%, 100% { transform: rotate(-4deg) translateY(0px); }
-      50% { transform: rotate(-2deg) translateY(-5px); }
-    }
-
-    /* Envelope interactive button */
     .envelope-trigger {
-      appearance: none;
       border: none;
       background: transparent;
-      padding: 16px 12px 10px;
       cursor: pointer;
-      outline: none;
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .envelope-trigger:focus-visible .envelope {
-      box-shadow: 0 0 0 4px rgba(11, 71, 184, 0.28), var(--shadow-soft);
+      padding: 16px 10px 8px;
     }
 
     .envelope {
       position: relative;
-      width: min(310px, 78vw);
-      height: 204px;
+      width: min(300px, 78vw);
+      height: 196px;
       perspective: 900px;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
-      filter: drop-shadow(0 18px 30px rgba(84, 58, 30, 0.18));
+      filter: drop-shadow(0 18px 28px rgba(84, 58, 30, 0.2));
+      transition: transform 0.3s ease;
     }
+    .envelope-trigger:hover .envelope { transform: translateY(-6px) rotate(-1deg); }
 
-    .envelope-trigger:hover .envelope {
-      transform: translateY(-6px) rotate(-1deg);
-      filter: drop-shadow(0 24px 36px rgba(84, 58, 30, 0.24));
-    }
-
-    .envelope-trigger:active .envelope {
-      transform: translateY(-2px) scale(0.985);
-    }
-
-    /* Back interior of envelope */
     .envelope-back {
-      position: absolute;
-      inset: 0;
-      border-radius: 14px;
-      background: linear-gradient(180deg, #b98e5b 0%, var(--kraft-dark) 100%);
-      border: 2px solid var(--kraft-border);
+      position: absolute; inset: 0; border-radius: 14px;
+      background: var(--kraft-dark); border: 2px solid var(--kraft-border);
     }
-
-    /* Peeked letter card inside */
     .peek-letter {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      top: -18px;
-      height: 150px;
-      background: var(--cream-card);
-      border-radius: 10px;
-      border: 1.5px solid #e8dfd2;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      padding: 14px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 6px;
-      transform: translateY(10px) rotate(-1deg);
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 2;
+      position: absolute; left: 16px; right: 16px; top: -14px; height: 140px;
+      background: #fffdf8; border-radius: 10px; border: 1.5px solid #e8dfd2;
+      padding: 14px; font-family: var(--font-hand); color: var(--royal-blue);
+      font-weight: 700; z-index: 2; transform: translateY(10px);
+      transition: transform 0.5s ease;
     }
+    .stage.is-opening .peek-letter { transform: translateY(-62px); }
 
-    .peek-letter-tag {
-      font-family: var(--font-hand);
-      font-size: 0.95rem;
-      color: var(--royal-blue);
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .peek-letter-lines {
-      width: 72%;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      opacity: 0.35;
-    }
-
-    .peek-letter-lines span {
-      display: block;
-      height: 4px;
-      border-radius: 99px;
-      background: var(--ink-muted);
-    }
-
-    .peek-letter-lines span:last-child {
-      width: 65%;
-      margin: 0 auto;
-    }
-
-    .envelope-trigger:hover .peek-letter {
-      transform: translateY(2px) rotate(-0.5deg);
-    }
-
-    .stage.is-opening .peek-letter {
-      transform: translateY(-64px) rotate(1deg);
-      transition-delay: 0.14s;
-    }
-
-    /* Front pocket of envelope (left, right, bottom folds) */
     .envelope-pocket {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      border-radius: 14px;
-      overflow: hidden;
+      position: absolute; inset: 0; z-index: 3; border-radius: 14px; overflow: hidden;
       pointer-events: none;
     }
-
-    .envelope-pocket::before {
-      content: &quot;&quot;;
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(142deg, var(--kraft-light) 49.5%, transparent 50%),
-        linear-gradient(218deg, var(--kraft-mid) 49.5%, transparent 50%);
-      background-size: 100% 100%;
-    }
-
     .envelope-pocket-bottom {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 122px;
-      background: linear-gradient(180deg, var(--kraft-light) 0%, var(--kraft-mid) 100%);
+      position: absolute; left: 0; right: 0; bottom: 0; height: 120px;
+      background: linear-gradient(180deg, var(--kraft-light), var(--kraft-mid));
       clip-path: polygon(0 100%, 50% 8%, 100% 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.35);
     }
-
-    .envelope-pocket-frame {
-      position: absolute;
-      inset: 0;
-      border-radius: 14px;
-      border: 2px solid var(--kraft-border);
-      box-shadow: inset 0 -6px 14px rgba(130, 88, 42, 0.12);
-    }
-
-    /* Top flap */
     .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 118px;
-      z-index: 4;
-      transform-origin: top center;
-      transform-style: preserve-3d;
-      transition: transform 0.52s cubic-bezier(0.34, 1.35, 0.64, 1);
+      position: absolute; top: 0; left: 0; right: 0; height: 112px; z-index: 4;
+      transform-origin: top center; transition: transform 0.5s ease;
     }
-
-    .envelope-flap-shape {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, var(--kraft-flap) 0%, var(--kraft-mid) 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-top: 2px solid var(--kraft-border);
-      backface-visibility: hidden;
+    .envelope-flap::before {
+      content: ""; position: absolute; inset: 0;
+      background: var(--kraft-flap); clip-path: polygon(0 0, 100% 0, 50% 100%);
     }
+    .stage.is-opening .envelope-flap { transform: rotateX(175deg); z-index: 1; }
 
-    .envelope-flap-highlight {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, transparent 60%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      pointer-events: none;
-    }
-
-    .stage.is-opening .envelope-flap {
-      transform: rotateX(175deg);
-      z-index: 1;
-    }
-
-    /* Red heart wax seal */
     .heart-seal {
-      position: absolute;
-      left: 50%;
-      top: 96px;
-      width: 48px;
-      height: 48px;
-      transform: translate(-50%, -50%);
-      z-index: 5;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #f04b5c 0%, var(--seal-red) 62%, var(--seal-red-dark) 100%);
-      box-shadow:
-        0 6px 14px rgba(145, 24, 37, 0.34),
-        inset 0 2px 3px rgba(255, 255, 255, 0.35),
-        inset 0 -3px 5px rgba(90, 10, 18, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+      position: absolute; left: 50%; top: 94px; width: 46px; height: 46px;
+      transform: translate(-50%, -50%); z-index: 5; border-radius: 50%;
+      background: var(--seal-red); color: #fff; font-size: 20px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 14px rgba(145, 24, 37, 0.35);
+      transition: transform 0.3s ease, opacity 0.25s ease;
     }
+    .stage.is-opening .heart-seal { transform: translate(-50%, -50%) scale(1.3); opacity: 0; }
 
-    .heart-seal svg {
-      width: 22px;
-      height: 22px;
-      fill: #fff3f4;
-      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
-    }
-
-    .envelope-trigger:hover .heart-seal {
-      transform: translate(-50%, -50%) scale(1.1) rotate(-6deg);
-    }
-
-    .stage.is-opening .heart-seal {
-      transform: translate(-50%, -50%) scale(1.3);
-      opacity: 0;
-    }
-
-    /* Caption &amp; tap hint */
-    .envelope-copy {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .sketch-mail-text {
-      font-family: var(--font-hand);
-      font-size: clamp(1.35rem, 4vw, 1.65rem);
-      font-weight: 700;
-      color: var(--ink-dark);
-      letter-spacing: 0.01em;
-    }
-
+    .sketch-mail-text { font-family: var(--font-hand); font-size: 1.5rem; font-weight: 700; }
     .tap-hint {
-      appearance: none;
-      border: 1.5px solid #dfd7cb;
-      background: #ffffff;
-      color: var(--ink-muted);
-      font-family: var(--font-sans);
-      font-size: 0.875rem;
-      font-weight: 600;
-      padding: 8px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      box-shadow: 0 4px 12px rgba(42, 36, 32, 0.06);
-      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+      border: 1.5px solid #dfd7cb; background: #fff; color: var(--ink-muted);
+      font-size: 0.88rem; font-weight: 600; padding: 8px 18px; border-radius: 999px;
+      cursor: pointer; margin-top: 8px;
     }
 
-    .tap-hint:hover {
-      transform: translateY(-2px);
-      border-color: var(--kraft-border);
-      color: var(--ink-dark);
-      box-shadow: 0 8px 18px rgba(42, 36, 32, 0.1);
-    }
-
-    .tap-hint-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--seal-red);
-      animation: pulseDot 1.8s ease-in-out infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.65; }
-    }
-
-    /* ============================
-       VIEW 2: CELEBRATION &amp; CARD REVEAL
-       ============================ */
+    /* VIEW 2: REVEAL UNDANGAN */
     .reveal-view {
-      position: relative;
-      z-index: 12;
-      width: 100%;
-      max-width: 660px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 22px;
-      padding: 12px 0 20px;
-      opacity: 0;
-      transform: scale(0.92) translateY(24px);
-      pointer-events: none;
-      transition:
-        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
-        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+      position: relative; z-index: 12; width: 100%; max-width: 560px;
+      display: flex; flex-direction: column; align-items: center; gap: 18px;
+      opacity: 0; transform: scale(0.92) translateY(24px); pointer-events: none;
+      transition: opacity 0.6s ease 0.15s, transform 0.6s ease 0.15s;
     }
+    .stage:not(.is-party) .reveal-view { position: absolute; visibility: hidden; }
+    .stage.is-party .reveal-view { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
 
-    .stage:not(.is-party) .reveal-view {
-      position: absolute;
-      visibility: hidden;
-    }
-
-    .stage.is-party .reveal-view {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-      pointer-events: auto;
-      visibility: visible;
-    }
-
-    /* Scrapbook poster frame */
     .scrapbook-frame {
       position: relative;
-      width: min(390px, 86vw);
-      background: var(--card-white);
-      padding: 12px 12px 14px;
+      width: min(400px, 90vw);
+      background: #ffffff;
+      padding: 12px;
       border-radius: 22px;
-      box-shadow: var(--shadow-party);
-      transform: rotate(-1.8deg);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+      box-shadow: 0 24px 60px rgba(3, 18, 56, 0.35);
+      transform: rotate(-1.5deg);
+      transition: transform 0.3s ease;
     }
+    .scrapbook-frame:hover { transform: rotate(0deg) translateY(-4px); }
 
-    .scrapbook-frame:hover {
-      transform: rotate(0deg) translateY(-4px);
-      box-shadow: 0 32px 72px rgba(3, 18, 56, 0.5);
-    }
-
-    /* Washi tape accent */
     .washi-tape {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%) rotate(2.5deg);
-      width: 96px;
-      height: 24px;
-      background: rgba(255, 209, 102, 0.88);
-      border-left: 2px dashed rgba(255, 255, 255, 0.5);
-      border-right: 2px dashed rgba(255, 255, 255, 0.5);
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
-      border-radius: 3px;
-      z-index: 3;
-      pointer-events: none;
+      position: absolute; top: -12px; left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+      width: 96px; height: 24px; background: rgba(255, 209, 102, 0.9);
+      border-radius: 3px; box-shadow: 0 3px 8px rgba(0,0,0,0.12); z-index: 3;
     }
 
     .card-image-btn {
-      display: block;
-      width: 100%;
-      border: none;
-      padding: 0;
-      background: transparent;
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: zoom-in;
-      position: relative;
+      display: block; width: 100%; border: none; padding: 0;
+      background: transparent; cursor: zoom-in; border-radius: 14px; overflow: hidden;
     }
-
-    #invite-card-slot {
-      width: 100%;
-    }
-
-    .card-image-btn img,
-    #invite-card-slot img {
+    #inviteImg {
       display: block;
       width: 100%;
       height: auto;
-      object-fit: contain;
       border-radius: 14px;
     }
 
-    .invite-summary {
-      background: linear-gradient(160deg, #fffdf8 0%, #f5f9ff 100%);
-      border: 2px dashed rgba(11, 71, 184, 0.22);
-      border-radius: 14px;
-      padding: 26px 20px 22px;
-      text-align: center;
-      color: var(--ink-dark);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
+    .caption {
+      padding: 10px 6px 2px; text-align: center; font-size: 0.82rem; color: var(--ink-muted);
     }
+    .caption strong { color: #073287; display: block; font-size: 0.9rem; margin-bottom: 2px; }
 
-    .invite-summary-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 209, 102, 0.35);
-      color: var(--royal-blue-deep);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
+    .controls { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
 
-    .invite-summary-dear {
-      font-family: var(--font-hand);
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--seal-red);
-      line-height: 1.2;
-    }
-
-    .invite-summary-title {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--royal-blue);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-
-    .invite-summary-divider {
-      width: 56px;
-      height: 3px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold-accent), var(--royal-blue-light));
-    }
-
-    .invite-summary-details {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(11, 71, 184, 0.1);
-      font-size: 0.9rem;
-      line-height: 1.45;
-      color: var(--ink-dark);
-    }
-
-    .invite-summary-row {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .invite-summary-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .invite-summary-value {
-      font-weight: 650;
-      color: var(--ink-dark);
-    }
-
-    .lightbox-card .invite-summary {
-      min-width: min(440px, 84vw);
-      padding: 36px 28px 32px;
-    }
-
-    .card-zoom-badge {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      background: rgba(18, 24, 38, 0.72);
-      color: #ffffff;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .card-image-btn:hover .card-zoom-badge,
-    .card-image-btn:focus-visible .card-zoom-badge {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Controls stack below card */
-    .controls-panel {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    /* RSVP row */
-    .rsvp-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .rsvp-label {
-      color: #07224d;
-      font-size: 0.9rem;
-      font-weight: 750;
-      margin-right: 4px;
-    }
-
-    .pill-btn {
-      appearance: none;
+    .pill-btn, .action-btn {
       border: 1.5px solid rgba(7, 34, 77, 0.14);
-      background: #ffffff;
-      color: var(--ink-dark);
-      font-family: var(--font-sans);
-      font-size: 0.92rem;
-      font-weight: 650;
-      padding: 10px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(7, 34, 77, 0.12);
-      transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease,
-        transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .pill-btn:hover {
-      background: #f0f6ff;
-      border-color: var(--royal-blue);
-      transform: translateY(-2px);
-    }
-
-    .pill-btn:active {
-      transform: scale(0.96);
-    }
-
-    .pill-btn:focus-visible {
-      outline: 3px solid var(--gold-accent);
-      outline-offset: 2px;
-    }
-
-    .pill-btn.is-active[data-rsvp=&quot;going&quot;] {
-      background: var(--mint-accent);
-      border-color: var(--mint-accent);
-      color: #062e22;
-      box-shadow: 0 8px 22px rgba(56, 211, 153, 0.35);
-    }
-
-    .pill-btn.is-active[data-rsvp=&quot;maybe&quot;] {
-      background: var(--gold-accent);
-      border-color: var(--gold-accent);
-      color: #3a2900;
-      box-shadow: 0 8px 22px rgba(255, 209, 102, 0.35);
-    }
-
-    .rsvp-feedback {
-      min-height: 22px;
-      font-size: 0.9rem;
-      font-weight: 750;
-      color: #07224d;
-      text-align: center;
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .rsvp-feedback.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Action buttons row */
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .action-btn {
-      appearance: none;
-      border: none;
-      background: var(--royal-blue);
-      color: #ffffff;
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 11px 18px;
-      border-radius: 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 20px rgba(7, 34, 77, 0.22);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .action-btn:hover {
-      transform: translateY(-2px);
-      background: var(--royal-blue-light);
-      box-shadow: 0 12px 26px rgba(7, 34, 77, 0.28);
-    }
-
-    .action-btn:active {
-      transform: scale(0.96);
-    }
-
-    .action-btn.is-secondary {
-      background: #ffffff;
-      color: var(--ink-dark);
-      border: 1.5px solid rgba(7, 34, 77, 0.14);
+      background: #fff; color: var(--ink-dark);
+      font-weight: 700; font-size: 0.88rem; padding: 10px 18px;
+      border-radius: 999px; cursor: pointer;
       box-shadow: 0 4px 12px rgba(7, 34, 77, 0.12);
     }
+    .pill-btn.is-active[data-rsvp="going"] { background: var(--mint-accent); border-color: var(--mint-accent); color: #062e22; }
+    .pill-btn.is-active[data-rsvp="maybe"] { background: var(--gold-accent); border-color: var(--gold-accent); color: #3a2900; }
+    .action-btn.primary { background: var(--royal-blue); color: #fff; border-color: var(--royal-blue); }
 
-    .action-btn.is-secondary:hover {
-      background: #f0f6ff;
-    }
+    .rsvp-feedback { font-weight: 700; color: #07224d; font-size: 0.9rem; min-height: 20px; }
 
-    .action-btn svg,
-    .pill-btn svg {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-    }
-
-    /* ============================
-       LIGHTBOX MODAL
-       ============================ */
+    /* Lightbox Zoom */
     .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(5, 16, 46, 0.86);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 20px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.26s ease;
+      position: fixed; inset: 0; z-index: 50; background: rgba(5, 16, 46, 0.88);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
     }
-
-    .lightbox.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .lightbox-card {
-      max-width: min(540px, 92vw);
-      max-height: 80vh;
-      background: #ffffff;
-      padding: 10px;
-      border-radius: 18px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
-      transform: scale(0.94);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-    }
-
-    .lightbox.is-open .lightbox-card {
-      transform: scale(1);
-    }
-
-    .lightbox-card img {
-      display: block;
-      max-width: 100%;
-      max-height: calc(80vh - 20px);
-      width: auto;
-      height: auto;
-      border-radius: 12px;
-      object-fit: contain;
-    }
-
+    .lightbox.is-open { opacity: 1; pointer-events: auto; }
+    .lightbox img { max-width: 92vw; max-height: 82vh; border-radius: 14px; background: #fff; padding: 8px; }
     .lightbox-close {
-      appearance: none;
-      border: none;
-      background: #ffffff;
-      color: var(--royal-blue-deep);
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      font-weight: 700;
-      padding: 11px 24px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .lightbox-close:hover {
-      transform: translateY(-2px);
-      background: #f0f4ff;
-    }
-
-    @media (max-width: 480px) {
-      .scrapbook-frame {
-        padding: 10px 10px 14px;
-        border-radius: 18px;
-      }
-      .action-row {
-        width: 100%;
-      }
-      .action-btn {
-        flex: 1 1 auto;
-        justify-content: center;
-      }
-    }
-  ">
-    :root {
-      --bg-paper: #faf8f4;
-      --bg-paper-edge: #f1ede4;
-      --ink-dark: #2a2420;
-      --ink-muted: #766b62;
-      --kraft-light: #e5c8a2;
-      --kraft-mid: #d7b284;
-      --kraft-dark: #c39a68;
-      --kraft-flap: #dfb98c;
-      --kraft-border: #b68c5a;
-      --seal-red: #d63344;
-      --seal-red-dark: #a8202f;
-      --royal-blue: #0b47b8;
-      --royal-blue-light: #1558d6;
-      --royal-blue-deep: #073287;
-      --card-white: #ffffff;
-      --cream-card: #fffdf8;
-      --gold-accent: #ffd166;
-      --mint-accent: #38d399;
-      --shadow-soft: 0 20px 50px rgba(26, 20, 15, 0.14);
-      --shadow-party: 0 26px 64px rgba(3, 18, 56, 0.42);
-      --font-sans: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Segoe UI", system-ui, -apple-system, sans-serif;
-      --font-hand: "Bradley Hand", "Segoe Print", "Chalkboard SE", "Comic Sans MS", cursive;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    html, body {
-      min-height: 1024px;
-      font-family: var(--font-sans);
-      color: var(--ink-dark);
-      background: var(--bg-paper);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Main responsive stage */
-    .stage {
-      position: relative;
-      min-height: 1024px;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px 18px;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 42%, #ffffff 0%, var(--bg-paper) 62%, var(--bg-paper-edge) 100%);
-    }
-
-    /* Celebration backdrop with CSS sky-blue gradient and soft CSS clouds */
-    .party-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(180deg, #4daef7 0%, #82cbff 56%, #cdeaff 100%);
-      overflow: hidden;
-      clip-path: circle(0% at 50% 50%);
-      opacity: 0;
-      pointer-events: none;
-      transition:
-        clip-path 0.82s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.55s ease;
-    }
-
-    .stage.is-party .party-backdrop {
-      clip-path: circle(150% at 50% 50%);
-      opacity: 1;
-    }
-
-    .css-cloud {
-      position: absolute;
-      background: rgba(255, 255, 255, 0.88);
-      border-radius: 999px;
-      box-shadow: 0 10px 28px rgba(42, 125, 196, 0.14);
-      pointer-events: none;
-    }
-
-    .css-cloud::before,
-    .css-cloud::after {
-      content: "";
-      position: absolute;
-      background: rgba(255, 255, 255, 0.92);
-      border-radius: 50%;
-    }
-
-    .css-cloud--1 {
-      width: 190px;
-      height: 58px;
-      top: 10%;
-      left: 6%;
-    }
-    .css-cloud--1::before {
-      width: 82px;
-      height: 82px;
-      top: -38px;
-      left: 28px;
-    }
-    .css-cloud--1::after {
-      width: 62px;
-      height: 62px;
-      top: -26px;
-      right: 26px;
-    }
-
-    .css-cloud--2 {
-      width: 220px;
-      height: 64px;
-      top: 18%;
-      right: 7%;
-    }
-    .css-cloud--2::before {
-      width: 92px;
-      height: 92px;
-      top: -42px;
-      left: 34px;
-    }
-    .css-cloud--2::after {
-      width: 68px;
-      height: 68px;
-      top: -28px;
-      right: 30px;
-    }
-
-    .css-cloud--3 {
-      width: 170px;
-      height: 52px;
-      bottom: 14%;
-      left: 10%;
-      opacity: 0.78;
-    }
-    .css-cloud--3::before {
-      width: 72px;
-      height: 72px;
-      top: -32px;
-      left: 24px;
-    }
-    .css-cloud--3::after {
-      width: 54px;
-      height: 54px;
-      top: -22px;
-      right: 24px;
-    }
-
-    .css-cloud--4 {
-      width: 200px;
-      height: 58px;
-      bottom: 10%;
-      right: 9%;
-      opacity: 0.82;
-    }
-    .css-cloud--4::before {
-      width: 84px;
-      height: 84px;
-      top: -36px;
-      left: 30px;
-    }
-    .css-cloud--4::after {
-      width: 60px;
-      height: 60px;
-      top: -24px;
-      right: 28px;
-    }
-
-    /* Confetti canvas */
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 30;
-      pointer-events: none;
-    }
-
-    /* ============================
-       VIEW 1: ENVELOPE SCREEN
-       ============================ */
-    .envelope-view {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 22px;
-      transition:
-        opacity 0.45s ease,
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .stage.is-opening .envelope-view,
-    .stage.is-party .envelope-view {
-      opacity: 0;
-      transform: scale(0.9) translateY(-16px);
-      pointer-events: none;
-    }
-
-    .stage.is-party .envelope-view {
-      position: absolute;
-      visibility: hidden;
-    }
-
-    /* Handwritten "hi!" */
-    .sketch-hi {
-      font-family: var(--font-hand);
-      font-size: clamp(2.6rem, 6vw, 3.3rem);
-      font-weight: 700;
-      color: var(--ink-dark);
-      letter-spacing: 0.02em;
-      line-height: 1;
-      transform: rotate(-4deg);
-      user-select: none;
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      animation: gentleFloat 3.4s ease-in-out infinite;
-    }
-
-    .sketch-hi svg {
-      width: 28px;
-      height: 28px;
-      color: var(--seal-red);
-      transform: rotate(12deg);
-    }
-
-    @keyframes gentleFloat {
-      0%, 100% { transform: rotate(-4deg) translateY(0px); }
-      50% { transform: rotate(-2deg) translateY(-5px); }
-    }
-
-    /* Envelope interactive button */
-    .envelope-trigger {
-      appearance: none;
-      border: none;
-      background: transparent;
-      padding: 16px 12px 10px;
-      cursor: pointer;
-      outline: none;
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .envelope-trigger:focus-visible .envelope {
-      box-shadow: 0 0 0 4px rgba(11, 71, 184, 0.28), var(--shadow-soft);
-    }
-
-    .envelope {
-      position: relative;
-      width: min(310px, 78vw);
-      height: 204px;
-      perspective: 900px;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
-      filter: drop-shadow(0 18px 30px rgba(84, 58, 30, 0.18));
-    }
-
-    .envelope-trigger:hover .envelope {
-      transform: translateY(-6px) rotate(-1deg);
-      filter: drop-shadow(0 24px 36px rgba(84, 58, 30, 0.24));
-    }
-
-    .envelope-trigger:active .envelope {
-      transform: translateY(-2px) scale(0.985);
-    }
-
-    /* Back interior of envelope */
-    .envelope-back {
-      position: absolute;
-      inset: 0;
-      border-radius: 14px;
-      background: linear-gradient(180deg, #b98e5b 0%, var(--kraft-dark) 100%);
-      border: 2px solid var(--kraft-border);
-    }
-
-    /* Peeked letter card inside */
-    .peek-letter {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      top: -18px;
-      height: 150px;
-      background: var(--cream-card);
-      border-radius: 10px;
-      border: 1.5px solid #e8dfd2;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      padding: 14px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 6px;
-      transform: translateY(10px) rotate(-1deg);
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 2;
-    }
-
-    .peek-letter-tag {
-      font-family: var(--font-hand);
-      font-size: 0.95rem;
-      color: var(--royal-blue);
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .peek-letter-lines {
-      width: 72%;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      opacity: 0.35;
-    }
-
-    .peek-letter-lines span {
-      display: block;
-      height: 4px;
-      border-radius: 99px;
-      background: var(--ink-muted);
-    }
-
-    .peek-letter-lines span:last-child {
-      width: 65%;
-      margin: 0 auto;
-    }
-
-    .envelope-trigger:hover .peek-letter {
-      transform: translateY(2px) rotate(-0.5deg);
-    }
-
-    .stage.is-opening .peek-letter {
-      transform: translateY(-64px) rotate(1deg);
-      transition-delay: 0.14s;
-    }
-
-    /* Front pocket of envelope (left, right, bottom folds) */
-    .envelope-pocket {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      border-radius: 14px;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .envelope-pocket::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(142deg, var(--kraft-light) 49.5%, transparent 50%),
-        linear-gradient(218deg, var(--kraft-mid) 49.5%, transparent 50%);
-      background-size: 100% 100%;
-    }
-
-    .envelope-pocket-bottom {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 122px;
-      background: linear-gradient(180deg, var(--kraft-light) 0%, var(--kraft-mid) 100%);
-      clip-path: polygon(0 100%, 50% 8%, 100% 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.35);
-    }
-
-    .envelope-pocket-frame {
-      position: absolute;
-      inset: 0;
-      border-radius: 14px;
-      border: 2px solid var(--kraft-border);
-      box-shadow: inset 0 -6px 14px rgba(130, 88, 42, 0.12);
-    }
-
-    /* Top flap */
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 118px;
-      z-index: 4;
-      transform-origin: top center;
-      transform-style: preserve-3d;
-      transition: transform 0.52s cubic-bezier(0.34, 1.35, 0.64, 1);
-    }
-
-    .envelope-flap-shape {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, var(--kraft-flap) 0%, var(--kraft-mid) 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      border-top: 2px solid var(--kraft-border);
-      backface-visibility: hidden;
-    }
-
-    .envelope-flap-highlight {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, transparent 60%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
-      pointer-events: none;
-    }
-
-    .stage.is-opening .envelope-flap {
-      transform: rotateX(175deg);
-      z-index: 1;
-    }
-
-    /* Red heart wax seal */
-    .heart-seal {
-      position: absolute;
-      left: 50%;
-      top: 96px;
-      width: 48px;
-      height: 48px;
-      transform: translate(-50%, -50%);
-      z-index: 5;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #f04b5c 0%, var(--seal-red) 62%, var(--seal-red-dark) 100%);
-      box-shadow:
-        0 6px 14px rgba(145, 24, 37, 0.34),
-        inset 0 2px 3px rgba(255, 255, 255, 0.35),
-        inset 0 -3px 5px rgba(90, 10, 18, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
-    }
-
-    .heart-seal svg {
-      width: 22px;
-      height: 22px;
-      fill: #fff3f4;
-      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.18));
-    }
-
-    .envelope-trigger:hover .heart-seal {
-      transform: translate(-50%, -50%) scale(1.1) rotate(-6deg);
-    }
-
-    .stage.is-opening .heart-seal {
-      transform: translate(-50%, -50%) scale(1.3);
-      opacity: 0;
-    }
-
-    /* Caption & tap hint */
-    .envelope-copy {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .sketch-mail-text {
-      font-family: var(--font-hand);
-      font-size: clamp(1.35rem, 4vw, 1.65rem);
-      font-weight: 700;
-      color: var(--ink-dark);
-      letter-spacing: 0.01em;
-    }
-
-    .tap-hint {
-      appearance: none;
-      border: 1.5px solid #dfd7cb;
-      background: #ffffff;
-      color: var(--ink-muted);
-      font-family: var(--font-sans);
-      font-size: 0.875rem;
-      font-weight: 600;
-      padding: 8px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      box-shadow: 0 4px 12px rgba(42, 36, 32, 0.06);
-      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .tap-hint:hover {
-      transform: translateY(-2px);
-      border-color: var(--kraft-border);
-      color: var(--ink-dark);
-      box-shadow: 0 8px 18px rgba(42, 36, 32, 0.1);
-    }
-
-    .tap-hint-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--seal-red);
-      animation: pulseDot 1.8s ease-in-out infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.65; }
-    }
-
-    /* ============================
-       VIEW 2: CELEBRATION & CARD REVEAL
-       ============================ */
-    .reveal-view {
-      position: relative;
-      z-index: 12;
-      width: 100%;
-      max-width: 660px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 22px;
-      padding: 12px 0 20px;
-      opacity: 0;
-      transform: scale(0.92) translateY(24px);
-      pointer-events: none;
-      transition:
-        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.18s,
-        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
-    }
-
-    .stage:not(.is-party) .reveal-view {
-      position: absolute;
-      visibility: hidden;
-    }
-
-    .stage.is-party .reveal-view {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-      pointer-events: auto;
-      visibility: visible;
-    }
-
-    /* Scrapbook poster frame */
-    .scrapbook-frame {
-      position: relative;
-      width: min(390px, 86vw);
-      background: var(--card-white);
-      padding: 12px 12px 14px;
-      border-radius: 22px;
-      box-shadow: var(--shadow-party);
-      transform: rotate(-1.8deg);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
-    }
-
-    .scrapbook-frame:hover {
-      transform: rotate(0deg) translateY(-4px);
-      box-shadow: 0 32px 72px rgba(3, 18, 56, 0.5);
-    }
-
-    /* Washi tape accent */
-    .washi-tape {
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%) rotate(2.5deg);
-      width: 96px;
-      height: 24px;
-      background: rgba(255, 209, 102, 0.88);
-      border-left: 2px dashed rgba(255, 255, 255, 0.5);
-      border-right: 2px dashed rgba(255, 255, 255, 0.5);
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
-      border-radius: 3px;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .card-image-btn {
-      display: block;
-      width: 100%;
-      border: none;
-      padding: 0;
-      background: transparent;
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: zoom-in;
-      position: relative;
-    }
-
-    #invite-card-slot {
-      width: 100%;
-    }
-
-    .card-image-btn img,
-    #invite-card-slot img {
-      display: block;
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-      border-radius: 14px;
-    }
-
-    .invite-summary {
-      background: linear-gradient(160deg, #fffdf8 0%, #f5f9ff 100%);
-      border: 2px dashed rgba(11, 71, 184, 0.22);
-      border-radius: 14px;
-      padding: 26px 20px 22px;
-      text-align: center;
-      color: var(--ink-dark);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .invite-summary-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 209, 102, 0.35);
-      color: var(--royal-blue-deep);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .invite-summary-dear {
-      font-family: var(--font-hand);
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: var(--seal-red);
-      line-height: 1.2;
-    }
-
-    .invite-summary-title {
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--royal-blue);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-
-    .invite-summary-divider {
-      width: 56px;
-      height: 3px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold-accent), var(--royal-blue-light));
-    }
-
-    .invite-summary-details {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(11, 71, 184, 0.1);
-      font-size: 0.9rem;
-      line-height: 1.45;
-      color: var(--ink-dark);
-    }
-
-    .invite-summary-row {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .invite-summary-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .invite-summary-value {
-      font-weight: 650;
-      color: var(--ink-dark);
-    }
-
-    .lightbox-card .invite-summary {
-      min-width: min(440px, 84vw);
-      padding: 36px 28px 32px;
-    }
-
-    .card-zoom-badge {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      background: rgba(18, 24, 38, 0.72);
-      color: #ffffff;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .card-image-btn:hover .card-zoom-badge,
-    .card-image-btn:focus-visible .card-zoom-badge {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Controls stack below card */
-    .controls-panel {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    /* RSVP row */
-    .rsvp-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .rsvp-label {
-      color: #07224d;
-      font-size: 0.9rem;
-      font-weight: 750;
-      margin-right: 4px;
-    }
-
-    .pill-btn {
-      appearance: none;
-      border: 1.5px solid rgba(7, 34, 77, 0.14);
-      background: #ffffff;
-      color: var(--ink-dark);
-      font-family: var(--font-sans);
-      font-size: 0.92rem;
-      font-weight: 650;
-      padding: 10px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(7, 34, 77, 0.12);
-      transition:
-        background-color 0.2s ease,
-        border-color 0.2s ease,
-        color 0.2s ease,
-        transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .pill-btn:hover {
-      background: #f0f6ff;
-      border-color: var(--royal-blue);
-      transform: translateY(-2px);
-    }
-
-    .pill-btn:active {
-      transform: scale(0.96);
-    }
-
-    .pill-btn:focus-visible {
-      outline: 3px solid var(--gold-accent);
-      outline-offset: 2px;
-    }
-
-    .pill-btn.is-active[data-rsvp="going"] {
-      background: var(--mint-accent);
-      border-color: var(--mint-accent);
-      color: #062e22;
-      box-shadow: 0 8px 22px rgba(56, 211, 153, 0.35);
-    }
-
-    .pill-btn.is-active[data-rsvp="maybe"] {
-      background: var(--gold-accent);
-      border-color: var(--gold-accent);
-      color: #3a2900;
-      box-shadow: 0 8px 22px rgba(255, 209, 102, 0.35);
-    }
-
-    .rsvp-feedback {
-      min-height: 22px;
-      font-size: 0.9rem;
-      font-weight: 750;
-      color: #07224d;
-      text-align: center;
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .rsvp-feedback.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Action buttons row */
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .action-btn {
-      appearance: none;
-      border: none;
-      background: var(--royal-blue);
-      color: #ffffff;
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 11px 18px;
-      border-radius: 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 20px rgba(7, 34, 77, 0.22);
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .action-btn:hover {
-      transform: translateY(-2px);
-      background: var(--royal-blue-light);
-      box-shadow: 0 12px 26px rgba(7, 34, 77, 0.28);
-    }
-
-    .action-btn:active {
-      transform: scale(0.96);
-    }
-
-    .action-btn.is-secondary {
-      background: #ffffff;
-      color: var(--ink-dark);
-      border: 1.5px solid rgba(7, 34, 77, 0.14);
-      box-shadow: 0 4px 12px rgba(7, 34, 77, 0.12);
-    }
-
-    .action-btn.is-secondary:hover {
-      background: #f0f6ff;
-    }
-
-    .action-btn svg,
-    .pill-btn svg {
-      width: 17px;
-      height: 17px;
-      flex-shrink: 0;
-    }
-
-    /* ============================
-       LIGHTBOX MODAL
-       ============================ */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(5, 16, 46, 0.86);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      padding: 20px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.26s ease;
-    }
-
-    .lightbox.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .lightbox-card {
-      max-width: min(540px, 92vw);
-      max-height: 819px;
-      background: #ffffff;
-      padding: 10px;
-      border-radius: 18px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
-      transform: scale(0.94);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-    }
-
-    .lightbox.is-open .lightbox-card {
-      transform: scale(1);
-    }
-
-    .lightbox-card img {
-      display: block;
-      max-width: 100%;
-      max-height: calc(819px - 20px);
-      width: auto;
-      height: auto;
-      border-radius: 12px;
-      object-fit: contain;
-    }
-
-    .lightbox-close {
-      appearance: none;
-      border: none;
-      background: #ffffff;
-      color: var(--royal-blue-deep);
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      font-weight: 700;
-      padding: 11px 24px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .lightbox-close:hover {
-      transform: translateY(-2px);
-      background: #f0f4ff;
-    }
-
-    @media (max-width: 480px) {
-      .scrapbook-frame {
-        padding: 10px 10px 14px;
-        border-radius: 18px;
-      }
-      .action-row {
-        width: 100%;
-      }
-      .action-btn {
-        flex: 1 1 auto;
-        justify-content: center;
-      }
+      border: none; background: #fff; color: #073287; font-weight: 700;
+      padding: 10px 24px; border-radius: 999px; cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <main class="stage" id="stage">
-    <!-- Sky-Blue Clouds Celebration Layer -->
-    <div class="party-backdrop" aria-hidden="true">
-      <div class="css-cloud css-cloud--1"></div>
-      <div class="css-cloud css-cloud--2"></div>
-      <div class="css-cloud css-cloud--3"></div>
-      <div class="css-cloud css-cloud--4"></div>
+  <div class="stage" id="stage">
+    <div class="party-backdrop">
+      <div class="cloud c1"></div>
+      <div class="cloud c2"></div>
+      <div class="cloud c3"></div>
+      <div class="cloud c4"></div>
     </div>
+    <canvas id="confetti-canvas"></canvas>
 
-    <!-- Confetti Particle Canvas -->
-    <canvas id="confetti-canvas" aria-hidden="true" width="1920" height="1536"></canvas>
-
-    <!-- 1. Opening Envelope Screen (Default View) -->
-    <section class="envelope-view" id="envelope-view" aria-label="Birthday Invitation Envelope" aria-hidden="false">
-      <div class="sketch-hi">
-        <span>hi kakk!</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v3M18.36 5.64l-2.12 2.12M21 12h-3M5.64 5.64l2.12 2.12M3 12h3"></path>
-        </svg>
-      </div>
-
-      <button type="button" class="envelope-trigger" id="envelope-trigger" aria-label="Open birthday invitation envelope">
+    <!-- VIEW 1: AMPLOP -->
+    <section class="envelope-view">
+      <div class="sketch-hi">hi!</div>
+      <button class="envelope-trigger" id="openBtn" aria-label="Open invitation">
         <div class="envelope">
           <div class="envelope-back"></div>
-
-          <!-- Peeked letter card -->
-          <div class="peek-letter" aria-hidden="true">
-            <span class="peek-letter-tag">for Bibble ❄</span>
-            <div class="peek-letter-lines">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-          </div>
-
-          <!-- Front pocket -->
-          <div class="envelope-pocket">
-            <div class="envelope-pocket-bottom"></div>
-            <div class="envelope-pocket-frame"></div>
-          </div>
-
-          <!-- Animated top flap -->
-          <div class="envelope-flap">
-            <div class="envelope-flap-shape"></div>
-            <div class="envelope-flap-highlight"></div>
-          </div>
-
-          <!-- Red heart wax seal -->
-          <div class="heart-seal" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
-            </svg>
-          </div>
+          <div class="peek-letter">For Bibble</div>
+          <div class="envelope-pocket"><div class="envelope-pocket-bottom"></div></div>
+          <div class="envelope-flap"></div>
+          <div class="heart-seal">❤</div>
         </div>
       </button>
-
-      <div class="envelope-copy">
-        <p class="sketch-mail-text">got a mail for you &lt;3</p>
-        <button type="button" class="tap-hint" id="tap-hint-btn">
-          <span class="tap-hint-dot" aria-hidden="true"></span>
-          <span>Tap to open</span>
-        </button>
+      <div>
+        <div class="sketch-mail-text">got a mail for you &lt;3</div>
+        <button class="tap-hint" id="tapHintBtn">Tap to open</button>
       </div>
     </section>
 
-    <!-- 3. Opened Invitation Card View (Main Reveal) -->
-    <section class="reveal-view" id="reveal-view" aria-label="Lilo's Birthday Party Invitation" aria-hidden="true">
+    <!-- VIEW 2: KARTU UNDANGAN -->
+    <section class="reveal-view">
       <div class="scrapbook-frame">
-        <div class="washi-tape" aria-hidden="true"></div>
-        <button type="button" class="card-image-btn" id="card-zoom-trigger" aria-label="Zoom in to view full birthday invitation">
-          <div id="invite-card-slot"><img id="inviteImg" src="images/image_1.png" alt="Lilo's Birthday Party Invitation"></div>
-          <span class="card-zoom-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="M21 21l-4.35-4.35M11 8v6M8 11h6"></path>
-            </svg>
-            Zoom
-          </span>
+        <div class="washi-tape"></div>
+        <button class="card-image-btn" id="zoomTrigger" title="Klik untuk memperbesar">
+          <img
+            id="inviteImg"
+            src="https://raw.githubusercontent.com/notstrwsswd2/lilosbirthdaypartyyy1/main/invitation.jpg"
+            alt="Lilo's Birthday Party Invitation"
+          />
         </button>
+        <div class="caption">
+          <strong>Dear Bibble — Lilo's Birthday Party</strong>
+          Sunday, 27 December at 21.00 WIB • Strwsswd's lot, Roburbia City • Dresscode: Winter Outfit
+        </div>
       </div>
 
-      <div class="controls-panel">
-        <!-- Optional RSVP Pill Toggles -->
-        <div class="rsvp-group" role="group" aria-label="RSVP response">
-          <span class="rsvp-label">RSVP:</span>
-          <button type="button" class="pill-btn" data-rsvp="going" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-            Going
-          </button>
-          <button type="button" class="pill-btn" data-rsvp="maybe" aria-pressed="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-            Going Banget
-          </button>
+      <div class="controls">
+        <div class="row">
+          <span style="font-weight:700; color:#07224d;">RSVP:</span>
+          <button class="pill-btn" data-rsvp="going">✓ Going</button>
+          <button class="pill-btn" data-rsvp="maybe">☆ Going Banget</button>
         </div>
-
-        <p class="rsvp-feedback" id="rsvp-feedback" aria-live="polite"></p>
-
-        <!-- Primary Interactive Controls -->
-        <div class="action-row">
-          <button type="button" class="action-btn" id="replay-confetti-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5.8 11.3 2 22l10.7-3.79"></path>
-              <path d="M4 3h.01M22 8h.01M15 2h.01M22 20h.01"></path>
-              <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"></path>
-              <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.11.7-.72 1.22-1.43 1.22H17"></path>
-              <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98v0C9.52 4.9 9 5.52 9 6.23V7"></path>
-              <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"></path>
-            </svg>
-            Replay Confetti
-          </button>
-
-          <button type="button" class="action-btn" id="zoom-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="M21 21l-4.35-4.35M11 8v6M8 11h6"></path>
-            </svg>
-            Zoom / View Full
-          </button>
-
-          <button type="button" class="action-btn is-secondary" id="back-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M19 12H5M12 19l-7-7 7-7"></path>
-            </svg>
-            Back to Envelope
-          </button>
+        <div class="rsvp-feedback" id="rsvpFeedback"></div>
+        <div class="row">
+          <button class="action-btn primary" id="confettiBtn">🎉 Replay Confetti</button>
+          <button class="action-btn" id="zoomBtn">🔍 Zoom / View Full</button>
+          <button class="action-btn" id="backBtn">← Back to Envelope</button>
         </div>
       </div>
     </section>
-  </main>
-
-  <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full size birthday invitation" hidden="">
-    <div class="lightbox-card">
-      <div id="lightbox-slot"><img src="images/image_1.png" alt="Lilo's Birthday Party Invitation"></div>
-    </div>
-    <button type="button" class="lightbox-close" id="lightbox-close">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M18 6 6 18M6 6l12 12"></path>
-      </svg>
-      Close / Done
-    </button>
   </div>
 
-  <script data-stitch-original-script="a6be8d2ad36cb0cd===../../uploads/invitation-1c57e2.jpg">
-    (function () {
-      const stage = document.getElementById("stage");
-      const envelopeView = document.getElementById("envelope-view");
-      const revealView = document.getElementById("reveal-view");
-      const envelopeTrigger = document.getElementById("envelope-trigger");
-      const tapHintBtn = document.getElementById("tap-hint-btn");
-      const replayBtn = document.getElementById("replay-confetti-btn");
-      const zoomBtn = document.getElementById("zoom-btn");
-      const cardZoomTrigger = document.getElementById("card-zoom-trigger");
-      const backBtn = document.getElementById("back-btn");
-      const lightbox = document.getElementById("lightbox");
-      const lightboxClose = document.getElementById("lightbox-close");
-      const inviteCardSlot = document.getElementById("invite-card-slot");
-      const lightboxSlot = document.getElementById("lightbox-slot");
-      const rsvpButtons = document.querySelectorAll(".pill-btn[data-rsvp]");
-      const rsvpFeedback = document.getElementById("rsvp-feedback");
+  <!-- MODAL ZOOM -->
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="https://raw.githubusercontent.com/notstrwsswd2/lilosbirthdaypartyyy1/main/invitation.jpg" alt="Zoomed Invitation" />
+    <button class="lightbox-close" id="closeLightbox">Tutup</button>
+  </div>
 
-      const canvas = document.getElementById("confetti-canvas");
-      const ctx = canvas.getContext("2d");
+  <script>
+    const stage = document.getElementById("stage");
+    const openBtn = document.getElementById("openBtn");
+    const tapHintBtn = document.getElementById("tapHintBtn");
+    const backBtn = document.getElementById("backBtn");
+    const confettiBtn = document.getElementById("confettiBtn");
+    const zoomBtn = document.getElementById("zoomBtn");
+    const zoomTrigger = document.getElementById("zoomTrigger");
+    const lightbox = document.getElementById("lightbox");
+    const closeLightbox = document.getElementById("closeLightbox");
+    const rsvpButtons = document.querySelectorAll("[data-rsvp]");
+    const rsvpFeedback = document.getElementById("rsvpFeedback");
 
-      function createDefaultSummaryMarkup() {
-        return (
-          '<div class="invite-summary">' +
-            '<span class="invite-summary-badge">Birthday Invitation</span>' +
-            '<p class="invite-summary-dear">Dear Bibble</p>' +
-            '<h2 class="invite-summary-title">Lilo\'s Birthday Party</h2>' +
-            '<div class="invite-summary-divider" aria-hidden="true"></div>' +
-            '<div class="invite-summary-details">' +
-              '<div class="invite-summary-row">' +
-                '<span class="invite-summary-label">When</span>' +
-                '<span class="invite-summary-value">Sunday, 27 December at 21.00 WIB</span>' +
-              '</div>' +
-              '<div class="invite-summary-row">' +
-                '<span class="invite-summary-label">Where</span>' +
-                '<span class="invite-summary-value">Strwsswd\'s lot, Roburbia City</span>' +
-              '</div>' +
-              '<div class="invite-summary-row">' +
-                '<span class="invite-summary-label">Dresscode</span>' +
-                '<span class="invite-summary-value">Winter Outfit</span>' +
-              '</div>' +
-            '</div>' +
-          '</div>'
-        );
-      }
+    function openInvite() {
+      stage.classList.add("is-opening");
+      setTimeout(() => {
+        stage.classList.add("is-party");
+        launchConfetti();
+      }, 480);
+    }
 
-      function renderDefaultInvitation() {
-        const markup = createDefaultSummaryMarkup();
-        inviteCardSlot.innerHTML = markup;
-        lightboxSlot.innerHTML = markup;
-      }
+    openBtn.addEventListener("click", openInvite);
+    tapHintBtn.addEventListener("click", openInvite);
+    backBtn.addEventListener("click", () => {
+      stage.classList.remove("is-party", "is-opening");
+    });
 
-      function setInvitationImage(src) {
-        if (!src) {
-          renderDefaultInvitation();
-          return;
-        }
-        inviteCardSlot.innerHTML = "";
-        lightboxSlot.innerHTML = "";
-
-        const cardImg = document.createElement("img");
-        cardImg.id = "inviteImg";
-        cardImg.src = src;
-        cardImg.alt = "Lilo's Birthday Party Invitation";
-
-        const modalImg = document.createElement("img");
-        modalImg.src = src;
-        modalImg.alt = "Lilo's Birthday Party Invitation";
-
-        inviteCardSlot.appendChild(cardImg);
-        lightboxSlot.appendChild(modalImg);
-      }
-
-      window.setInvitationImage = setInvitationImage;
-      setInvitationImage("https://lh3.googleusercontent.com/aida/ALJJyrCGPB6mMuUtL3fRmj5AQvMmg55aQNCrZ2DLXW2VjFHFFE3vQAW8OvT3Q5nI0aomVpYiB3Y2J4PoR7yZ70VxiqY3YoZGopvAEVQ5LHC74TLYMiu_dllfAIMfSVk8TYcZ1hCSFcqKR0phKEHAjOfmU4VJlME2k4z3dD6KG48RRQkk7Iq6R9ZqSX_R99gFjq0Vg8txyQaleRe3E8WzZCE8Ms_rvN7t1ocR3oSfuZYqSRt7bx6G_Fv9-9HtT_mr");
-
-      let isOpening = false;
-      let openTimer = null;
-      let particles = [];
-      let rafId = null;
-
-      const CONFETTI_COLORS = [
-        "#FFD166", // warm gold
-        "#FF5C77", // coral pink
-        "#4ECDC4", // mint teal
-        "#FFFFFF", // crisp white
-        "#7CC6FE", // sky blue
-        "#FF9F1C"  // tangerine
-      ];
-
-      function resizeCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(window.innerWidth * dpr);
-        canvas.height = Math.floor(window.innerHeight * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      window.addEventListener("resize", resizeCanvas);
-      resizeCanvas();
-
-      function createCornerBurst(originX, originY, direction) {
-        const count = 65;
-        for (let i = 0; i < count; i++) {
-          // Angle aimed inward & downward from top corners
-          const baseAngle = direction === "left" ? Math.PI * 0.18 : Math.PI * 0.82;
-          const spread = (Math.random() - 0.5) * 0.95;
-          const angle = baseAngle + spread;
-          const speed = 7 + Math.random() * 11;
-
-          particles.push({
-            x: originX,
-            y: originY,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - (1.5 + Math.random() * 3),
-            w: 7 + Math.random() * 6,
-            h: 4 + Math.random() * 5,
-            color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
-            rotation: Math.random() * Math.PI * 2,
-            vr: (Math.random() - 0.5) * 0.24,
-            tilt: Math.random() * Math.PI,
-            vtilt: 0.08 + Math.random() * 0.12,
-            alpha: 1,
-            shape: Math.random() > 0.22 ? "rect" : "circle"
-          });
-        }
-      }
-
-      function launchConfetti() {
-        resizeCanvas();
-        const w = window.innerWidth;
-        createCornerBurst(16, 16, "left");
-        createCornerBurst(w - 16, 16, "right");
-
-        if (!rafId) {
-          rafId = requestAnimationFrame(tickConfetti);
-        }
-      }
-
-      function tickConfetti() {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        ctx.clearRect(0, 0, w, h);
-
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.vx *= 0.986;
-          p.vy += 0.28; // gravity
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rotation += p.vr;
-          p.tilt += p.vtilt;
-
-          if (p.y > h * 0.78) {
-            p.alpha -= 0.025;
-          }
-
-          if (p.y > h + 40 || p.alpha <= 0) {
-            particles.splice(i, 1);
-            continue;
-          }
-
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rotation);
-          ctx.scale(1, Math.cos(p.tilt));
-          ctx.fillStyle = p.color;
-
-          if (p.shape === "circle") {
-            ctx.beginPath();
-            ctx.arc(0, 0, p.w * 0.42, 0, Math.PI * 2);
-            ctx.fill();
-          } else {
-            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          }
-
-          ctx.restore();
-        }
-
-        if (particles.length > 0) {
-          rafId = requestAnimationFrame(tickConfetti);
-        } else {
-          ctx.clearRect(0, 0, w, h);
-          rafId = null;
-        }
-      }
-
-      function openEnvelope() {
-        if (isOpening || stage.classList.contains("is-party")) return;
-        isOpening = true;
-        stage.classList.add("is-opening");
-
-        openTimer = window.setTimeout(function () {
-          stage.classList.remove("is-opening");
-          stage.classList.add("is-party");
-          envelopeView.setAttribute("aria-hidden", "true");
-          revealView.setAttribute("aria-hidden", "false");
-          isOpening = false;
-          launchConfetti();
-        }, 560);
-      }
-
-      function resetToEnvelope() {
-        if (openTimer) {
-          clearTimeout(openTimer);
-          openTimer = null;
-        }
-        isOpening = false;
-        closeLightbox();
-        particles = [];
-        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-
-        stage.classList.remove("is-party", "is-opening");
-        envelopeView.setAttribute("aria-hidden", "false");
-        revealView.setAttribute("aria-hidden", "true");
-      }
-
-      function openLightbox() {
-        lightbox.hidden = false;
-        // Force layout before adding .is-open for smooth transition
-        void lightbox.offsetWidth;
-        lightbox.classList.add("is-open");
-        lightboxClose.focus();
-      }
-
-      function closeLightbox() {
-        if (lightbox.hidden) return;
-        lightbox.classList.remove("is-open");
-        window.setTimeout(function () {
-          if (!lightbox.classList.contains("is-open")) {
-            lightbox.hidden = true;
-          }
-        }, 250);
-      }
-
-      envelopeTrigger.addEventListener("click", openEnvelope);
-      tapHintBtn.addEventListener("click", openEnvelope);
-      replayBtn.addEventListener("click", launchConfetti);
-      zoomBtn.addEventListener("click", openLightbox);
-      cardZoomTrigger.addEventListener("click", openLightbox);
-      backBtn.addEventListener("click", resetToEnvelope);
-      lightboxClose.addEventListener("click", closeLightbox);
-
-      lightbox.addEventListener("click", function (event) {
-        if (event.target === lightbox) {
-          closeLightbox();
-        }
+    rsvpButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        rsvpButtons.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        rsvpFeedback.textContent = btn.dataset.rsvp === "going"
+          ? "Yeay! See you at Lilo's party, Bibble!"
+          : "Asikkk! Ditunggu banget pakai Winter Outfit-nya!";
       });
+    });
 
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && !lightbox.hidden) {
-          closeLightbox();
-        }
-      });
+    function openZoom() { lightbox.classList.add("is-open"); }
+    function closeZoom() { lightbox.classList.remove("is-open"); }
+    zoomBtn.addEventListener("click", openZoom);
+    zoomTrigger.addEventListener("click", openZoom);
+    closeLightbox.addEventListener("click", closeZoom);
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeZoom(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeZoom(); });
 
-      // RSVP pill toggles
-      rsvpButtons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const choice = btn.getAttribute("data-rsvp");
-          const wasActive = btn.classList.contains("is-active");
+    // Confetti Canvas
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let pieces = [];
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resize);
+    resize();
 
-          rsvpButtons.forEach(function (other) {
-            other.classList.remove("is-active");
-            other.setAttribute("aria-pressed", "false");
-          });
-
-          if (wasActive) {
-            rsvpFeedback.textContent = "";
-            rsvpFeedback.classList.remove("is-visible");
-            return;
-          }
-
-          btn.classList.add("is-active");
-          btn.setAttribute("aria-pressed", "true");
-
-          if (choice === "going") {
-            rsvpFeedback.textContent = "Yay! See you in your winter outfit, Bibble!";
-            launchConfetti();
-          } else {
-            rsvpFeedback.textContent = "Going banget! Can't wait to celebrate with you, Bibble!";
-            launchConfetti();
-          }
-          rsvpFeedback.classList.add("is-visible");
+    function launchConfetti() {
+      const colors = ["#ffd166", "#d63344", "#0b47b8", "#38d399", "#ff8fab", "#ffffff"];
+      for (let i = 0; i < 90; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 6 + Math.random() * 6,
+          h: 8 + Math.random() * 8,
+          vy: 3 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 3,
+          color: colors[i % colors.length],
+          rot: Math.random() * 360,
+          vr: (Math.random() - 0.5) * 10
         });
-      });
-    })();
-  </script>
+      }
+    }
 
-<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><iframe data-snapdom-internal="" aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
+    function tick() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces = pieces.filter((p) => p.y < canvas.height + 20);
+      pieces.forEach((p) => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      requestAnimationFrame(tick);
+    }
+    tick();
+    confettiBtn.addEventListener("click", launchConfetti);
+  </script>
+</body>
+</html>
